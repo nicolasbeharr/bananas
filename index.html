@@ -1,0 +1,750 @@
+<!doctype html>
+<!-- Vista previa preparada por Nicolás Behar (Servicios IA), diciembre 2026. Fotos de muestra de Unsplash.
+     Orden: hero (qué y dónde + reservar) -> la visita (qué incluye cada servicio y cuánto, momento de scroll)
+     -> precios (referencia completa) -> Rafael (quién cuida a tu mascota) -> galería -> reseñas reales (prueba)
+     -> reservar -> visita (dirección, horario, mapa). -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banana's Grooming · Grooming de mascotas en Carolina</title>
+<meta name="description" content="Grooming de mascotas en la Ave. Felipe Sánchez Osorio, Carolina. Baño, minigroom y full groom con Rafael Cotto, más de 20 años de experiencia. Reserva en Booksy o escribe por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Nicolás Behar">
+<meta property="og:title" content="Banana's Grooming · Carolina">
+<meta property="og:description" content="Sale bañadito, recortado y feliz. Reserva en Booksy.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nicolasbeharr.github.io/bananas/img/hero-m.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e8b84a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg" imagesrcset="img/hero-m.jpg 640w, img/hero.jpg 1400w" imagesizes="(max-width: 860px) 100vw, 46vw">
+<style>
+:root {
+  --cream: #fbf6e9; --cream-2: #f5ecd3; --banana: #e2b44e; --banana-2: #f2c95f; --banana-deep: #d9a232;
+  --ink: #1e2416; --ink-2: #2b3320; --muted: #5d604f; --line: rgba(30,36,22,.13);
+  --sky: #a9c8ea; --sky-text: #2c5b8c;
+  --on-ink: #fbf6e9; --on-ink-muted: #bfc1ad; --line-ink: rgba(251,246,233,.14);
+  --display: "Gabarito", system-ui, sans-serif;
+  --text: "Onest", system-ui, -apple-system, sans-serif;
+  --wrap: 1240px; --gut: clamp(20px, 4vw, 56px);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-io: cubic-bezier(.77, 0, .175, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --r: 22px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; accent-color: var(--ink); }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.62 var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+::selection { background: var(--ink); color: var(--banana-2); }
+.wrap { width: min(var(--wrap), 100% - 2 * var(--gut)); margin-inline: auto; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--ink); color: var(--on-ink); padding: 12px 16px; font-weight: 600; border-radius: 10px; }
+.skip:focus { top: 12px; }
+:focus-visible { outline: 2.5px solid var(--sky-text); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; margin: 0; letter-spacing: -.025em; line-height: 1.02; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sec { padding: clamp(88px, 11vw, 150px) 0; }
+.h2 { font-size: clamp(38px, 4.6vw, 66px); max-width: 15ch; }
+.h2 .hl { background: linear-gradient(transparent 58%, var(--banana-2) 58%, var(--banana-2) 90%, transparent 90%); padding: 0 .08em; }
+.on-ink .h2 .hl { background: none; color: var(--banana-2); }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font: 700 13px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--sky-text); margin-bottom: 22px; }
+.on-ink .kicker { color: var(--sky); }
+.intro { font-size: clamp(17px, 1.3vw, 19px); color: var(--muted); max-width: 48ch; margin: 22px 0 0; }
+.on-ink { background: var(--ink); color: var(--on-ink); }
+.on-ink .intro { color: var(--on-ink-muted); }
+
+/* preview chip: only in the demo */
+.preview { display: flex; justify-content: center; padding: 8px var(--gut); background: var(--ink); color: var(--on-ink); font-size: 13.5px; line-height: 20px; letter-spacing: .02em; }
+.preview span { display: inline-flex; align-items: center; gap: 10px; }
+.preview i { width: 6px; height: 6px; border-radius: 50%; background: var(--banana-2); flex: none; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(251,246,233,.92); backdrop-filter: saturate(150%) blur(10px); -webkit-backdrop-filter: saturate(150%) blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav__bar { display: flex; align-items: center; gap: 28px; height: 76px; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; line-height: 1; }
+.logo__mark { width: 42px; height: 42px; flex: none; transition: transform .5s var(--spring); }
+.logo__txt { display: flex; flex-direction: column; }
+.logo__name { font: 800 25px/1 var(--display); letter-spacing: -.03em; }
+.logo__sub { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-top: 5px; font-weight: 600; }
+.nav__links { display: flex; gap: 30px; }
+.nav__links a { text-decoration: none; font-weight: 500; font-size: 15px; position: relative; padding: 12px 0; }
+.nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 3px; border-radius: 3px; background: var(--banana); transform: scaleX(0); transform-origin: right; transition: transform .25s var(--ease-out); }
+.lang { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); }
+.lang button { font: 600 12.5px/1 var(--text); letter-spacing: .1em; height: 38px; min-width: 44px; padding: 0 12px; border-radius: 999px; background: none; border: 0; color: var(--muted); cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 28px; border-radius: 999px; font: 600 15.5px/1 var(--text); text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform .16s var(--ease-out), background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease; -webkit-tap-highlight-color: transparent; }
+.btn:active { transform: scale(.97); }
+.btn--main { background: var(--ink); color: var(--on-ink); }
+.btn--banana { background: var(--banana-2); color: var(--ink); }
+.btn--line { border-color: rgba(30,36,22,.3); color: var(--ink); }
+.btn--sm { min-height: 44px; padding: 0 20px; font-size: 14.5px; }
+.btn svg { width: 19px; height: 19px; flex: none; }
+.btn .arrow { width: 18px; height: 18px; transition: transform .2s var(--ease-out); }
+.on-ink .btn--line { border-color: rgba(251,246,233,.35); color: var(--on-ink); }
+.link { font-weight: 600; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; padding-bottom: 4px; transition: background-size .25s var(--ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .logo:hover .logo__mark { transform: rotate(-14deg); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.97); }
+  .btn--main:hover { background: var(--ink-2); box-shadow: 0 12px 26px -14px rgba(30,36,22,.7); }
+  .btn--banana:hover { background: #f6d47a; box-shadow: 0 12px 26px -14px rgba(160,110,10,.8); }
+  .btn--line:hover { border-color: var(--ink); background: rgba(30,36,22,.04); }
+  .on-ink .btn--line:hover { border-color: var(--on-ink); background: rgba(251,246,233,.06); }
+  .btn:hover .arrow { transform: translateX(3px); }
+  .lang button:not([aria-pressed="true"]):hover { color: var(--ink); }
+  .link:hover { background-size: 0 1.5px; background-position: 100% 100%; }
+}
+
+/* hero: the studio backdrop of the photos becomes the page */
+.hero { position: relative; display: grid; grid-template-columns: 1.08fr .92fr; min-height: calc(100svh - 76px - 36px); background: var(--banana); overflow: hidden; }
+.hero__body { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding: clamp(40px, 6vw, 96px) clamp(32px, 4vw, 64px) clamp(48px, 6vw, 96px) max(var(--gut), calc((100vw - var(--wrap)) / 2)); }
+.hero__img { position: relative; background: #ddb052; }
+.hero__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.hero__img::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 38%; z-index: 1; background: linear-gradient(90deg, var(--banana) 8%, rgba(226,180,78,0)); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; font: 600 13px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: var(--banana-2); padding: 10px 16px 10px 12px; border-radius: 999px; margin-bottom: 30px; }
+.eyebrow svg { width: 16px; height: 16px; }
+h1 { font-size: clamp(50px, 6.4vw, 104px); line-height: .94; letter-spacing: -.04em; max-width: 9.5ch; margin-bottom: 28px; }
+h1 .w { display: inline-block; }
+h1 .pop { position: relative; }
+h1 .pop svg { position: absolute; left: -2%; right: -4%; bottom: -.16em; width: 106%; height: .3em; overflow: visible; }
+h1 .pop path { fill: none; stroke: var(--cream); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 1s var(--ease-out) 1.1s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.lead { font-size: clamp(17.5px, 1.35vw, 20px); line-height: 1.58; color: #3c3a22; max-width: 40ch; margin: 0 0 36px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .btn--line { border-color: rgba(30,36,22,.4); }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 44px 0 0; padding: 0; }
+.facts div { display: flex; align-items: baseline; gap: 8px; padding: 12px 18px; border-radius: 16px; background: rgba(251,246,233,.45); border: 1px solid rgba(30,36,22,.1); }
+.facts dt { font: 800 24px/1 var(--display); letter-spacing: -.02em; display: flex; align-items: center; gap: 4px; }
+.facts dt svg { width: 15px; height: 15px; }
+.facts dd { margin: 0; font-size: 14px; color: #4a472c; }
+
+/* hero entrance, once */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes reveal { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes settle { from { transform: scale(1.1); } to { transform: scale(1); } }
+[data-enter] .in { opacity: 0; animation: rise .75s var(--ease-out) forwards; animation-delay: var(--d, 0ms); }
+[data-enter] .hero__img { animation: reveal 1.1s var(--ease-io) both; }
+[data-enter] .hero__img img { animation: settle 1.8s var(--ease-out) both; }
+
+/* la visita: pinned scroll, the ticket builds itself */
+.visita { height: 380vh; position: relative; background: var(--cream); }
+.visita__pin { position: sticky; top: 76px; height: calc(100svh - 76px); display: flex; align-items: center; overflow: hidden; }
+.visita__grid { display: grid; grid-template-columns: 1fr minmax(380px, 460px); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.visita__head { margin-bottom: 28px; }
+.visita__head .h2 { font-size: clamp(36px, 4vw, 58px); max-width: none; }
+.photo { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; background: var(--cream-2); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .6s ease, transform 1.2s var(--ease-out); }
+.photo img.on { opacity: 1; transform: none; }
+.photo__tag { position: absolute; left: 16px; bottom: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: rgba(251,246,233,.94); font: 600 14px/1 var(--text); box-shadow: 0 8px 24px -14px rgba(0,0,0,.5); }
+.photo__tag b { font: 800 13px/1 var(--display); color: var(--sky-text); }
+
+.ticket { position: relative; background: #fff; border-radius: var(--r); padding: 26px 26px 24px; box-shadow: 0 1px 0 var(--line), 0 30px 60px -36px rgba(30,36,22,.45); border: 1px solid var(--line); }
+.ticket__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.tier { font: 800 30px/1 var(--display); letter-spacing: -.03em; }
+.tier-sub { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+.price { font: 800 52px/1 var(--display); letter-spacing: -.04em; display: flex; align-items: flex-start; font-variant-numeric: tabular-nums; }
+.price small { font-size: .42em; margin-top: .22em; margin-right: 2px; }
+.price .plus { font-size: .4em; color: var(--banana-deep); margin-left: 2px; margin-top: .2em; }
+.price.bump { animation: bump .45s var(--spring); }
+@keyframes bump { 40% { transform: scale(1.12) rotate(-3deg); } }
+.banana-bar { display: block; width: 100%; height: auto; margin: 16px 0 4px; overflow: visible; }
+.banana-bar .track { fill: none; stroke: var(--cream-2); stroke-width: 12; stroke-linecap: round; }
+.banana-bar .fill { fill: none; stroke: var(--banana); stroke-width: 12; stroke-linecap: round; }
+.banana-bar .stem { fill: none; stroke: #6d5a1c; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.banana-bar .tip { fill: #6d5a1c; }
+.size { display: flex; padding: 4px; border-radius: 14px; background: var(--cream); margin: 14px 0 16px; }
+.size button { flex: 1; min-height: 42px; border: 0; border-radius: 11px; background: none; font: 600 14px/1.15 var(--text); color: var(--muted); cursor: pointer; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+.size button small { display: block; font-weight: 500; font-size: 11.5px; }
+.size button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 2px 10px -4px rgba(30,36,22,.35); }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { display: flex; align-items: center; gap: 12px; padding: 7px 0; font-size: 15px; color: #77755e; transition: color .3s ease; }
+.items li + li { border-top: 1px dashed var(--line); }
+.items .ck { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1.5px solid #d9d6c4; display: grid; place-items: center; transition: background-color .3s ease, border-color .3s ease, transform .4s var(--spring); }
+.items .ck svg { width: 13px; height: 13px; stroke: var(--ink); stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .35s var(--ease-out) .08s; }
+.items li.on { color: var(--ink); }
+.items li.on .ck { background: var(--banana-2); border-color: var(--banana-2); transform: scale(1.08); }
+.items li.on .ck svg { stroke-dashoffset: 0; }
+.items .grp { margin-left: auto; font: 700 11px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: #6f6c55; transition: color .3s ease; }
+.items li.on .grp { color: var(--sky-text); }
+.tiers { display: flex; gap: 6px; margin-top: 16px; }
+.tiers button { flex: 1; min-height: 40px; border-radius: 999px; border: 1.5px solid var(--line); background: none; font: 600 13.5px/1 var(--text); color: var(--muted); cursor: pointer; transition: all .2s ease; }
+.tiers button[aria-current="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.ticket .btn { width: 100%; margin-top: 16px; }
+
+/* precios */
+.pr__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+.pr__grid .intro { margin-bottom: 30px; }
+.pr__pic { border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 5; background: var(--banana); margin-top: 36px; }
+.pr__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.ptable { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ptable th, .ptable td { text-align: left; padding: 20px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ptable thead th { font: 700 12px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 0 0 14px; }
+.ptable thead th.col, .ptable td.col { text-align: right; width: 108px; padding-left: 12px; transition: background-color .25s ease, color .25s ease; }
+.ptable td.col { font: 800 26px/1 var(--display); letter-spacing: -.02em; padding-top: 22px; }
+.ptable td.col sup { font-size: .55em; color: var(--banana-deep); margin-left: 1px; }
+.ptable .col.dim { color: #b8b6a3; }
+.ptable tbody th { font-weight: 400; }
+.ptable tbody th b { display: block; font: 800 22px/1.15 var(--display); letter-spacing: -.02em; }
+.ptable tbody th span { display: block; font-size: 14.5px; color: var(--muted); margin-top: 6px; max-width: 46ch; }
+.ptable .extra td.col, .ptable .extra th b { font-size: 18px; }
+.pnote { font-size: 14.5px; color: var(--muted); margin: 22px 0 0; }
+.pnote a { color: var(--ink); }
+
+/* rafael */
+.raf__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+.raf__pic { position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 5 / 4; }
+.raf__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.raf__years { position: absolute; right: -1px; bottom: -1px; background: var(--banana-2); color: var(--ink); border-radius: var(--r) 0 0 0; padding: 18px 24px; }
+.raf__years b { display: block; font: 800 64px/.9 var(--display); letter-spacing: -.05em; }
+.raf__years span { font-size: 13.5px; font-weight: 600; }
+.raf__list { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 18px; }
+.raf__list li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; }
+.raf__list .ic { width: 44px; height: 44px; border-radius: 14px; background: rgba(251,246,233,.08); border: 1px solid var(--line-ink); display: grid; place-items: center; color: var(--banana-2); }
+.raf__list .ic svg { width: 21px; height: 21px; }
+.raf__list h3 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; margin-top: 2px; }
+.raf__list p { margin: 4px 0 0; color: var(--on-ink-muted); font-size: 15.5px; }
+
+/* galería */
+.gal__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 44px; }
+.gal { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(150px, 16vw, 230px); gap: 14px; }
+.gal figure { margin: 0; position: relative; border-radius: 18px; overflow: hidden; background: var(--banana); }
+.gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease-out); }
+.gal figcaption { position: absolute; left: 12px; bottom: 12px; padding: 7px 12px; border-radius: 999px; background: rgba(251,246,233,.94); font: 600 13px/1 var(--text); transform: translateY(6px); opacity: 0; transition: opacity .3s ease, transform .3s var(--ease-out); }
+.g1 { grid-column: span 5; grid-row: span 2; } .g2 { grid-column: span 4; } .g3 { grid-column: span 3; grid-row: span 2; }
+.g4 { grid-column: span 4; } .g5 { grid-column: span 7; } .g6 { grid-column: span 5; }
+@media (hover: hover) and (pointer: fine) {
+  .gal figure:hover img { transform: scale(1.05) rotate(-1deg); }
+  .gal figure:hover figcaption { opacity: 1; transform: none; }
+}
+@media (hover: none) { .gal figcaption { opacity: 1; transform: none; } }
+
+/* reseñas */
+.revs { background: var(--cream-2); }
+.revs__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 48px; }
+.score { display: flex; gap: 12px; }
+.score div { background: #fff; border-radius: 18px; padding: 16px 22px; border: 1px solid var(--line); }
+.score b { display: flex; align-items: center; gap: 6px; font: 800 34px/1 var(--display); letter-spacing: -.03em; }
+.score b svg { width: 20px; height: 20px; color: var(--banana-deep); }
+.score span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+.rev__grid { columns: 3 300px; column-gap: 16px; }
+.rev { break-inside: avoid; margin: 0 0 16px; background: #fff; border-radius: 20px; padding: 26px 26px 22px; border: 1px solid var(--line); transition: transform .3s var(--ease-out), box-shadow .3s ease; }
+.rev blockquote { margin: 0; font: 500 19px/1.42 var(--text); letter-spacing: -.005em; }
+.rev blockquote::before { content: ""; display: block; width: 34px; height: 24px; margin-bottom: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 24'%3E%3Cpath d='M2 20c6 4 16 3 20-6M14 20c6 4 16 3 20-6' fill='none' stroke='%23e8b84a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+.rev footer { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; font-size: 13.5px; color: var(--muted); }
+.rev footer b { color: var(--ink); font-weight: 600; }
+.rev .svc { padding: 5px 10px; border-radius: 999px; background: var(--cream); font-size: 12px; }
+@media (hover: hover) and (pointer: fine) { .rev:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -28px rgba(30,36,22,.5); } }
+
+/* reservar */
+.book { position: relative; background: #ecbc54; overflow: hidden; }
+.book__in > div:first-child { position: relative; z-index: 1; }
+.book__in { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; min-height: clamp(480px, 44vw, 640px); padding: clamp(70px, 9vw, 120px) 0; }
+.book .h2 { font-size: clamp(42px, 5.4vw, 80px); max-width: 12ch; }
+.book .h2 .hl { white-space: nowrap; background: linear-gradient(transparent 58%, var(--cream) 58%, var(--cream) 90%, transparent 90%); }
+.book p { font-size: 18px; color: #3c3a22; max-width: 44ch; margin: 22px 0 32px; }
+.book__pic { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+.book__pic img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; transform: scale(1.06); transition: transform 1.4s var(--ease-out); }
+.book.seen .book__pic img { transform: none; }
+
+/* visita */
+.street { font-size: clamp(44px, 6.6vw, 104px); line-height: .95; letter-spacing: -.045em; max-width: 13ch; }
+.street em { font-style: normal; color: var(--banana-2); }
+.landmark { font-size: 18px; color: var(--on-ink-muted); max-width: 50ch; margin: 24px 0 56px; }
+.landmark b { color: var(--on-ink); font-weight: 600; }
+.visit__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 5vw, 80px); align-items: start; }
+.open { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-ink); font-size: 14px; margin-bottom: 18px; }
+.open i { width: 8px; height: 8px; border-radius: 50%; background: #b1574a; }
+.open.is-open i { background: #8fd18a; box-shadow: 0 0 0 4px rgba(143,209,138,.18); }
+.hours { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+.hours th, .hours td { text-align: left; padding: 13px 0; border-bottom: 1px solid var(--line-ink); font-weight: 400; }
+.hours td { text-align: right; color: var(--on-ink-muted); }
+.hours tr.today th, .hours tr.today td { color: var(--banana-2); font-weight: 600; }
+.hours tr.today th::after { content: attr(data-today); margin-left: 10px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(242,201,95,.15); }
+.visit .actions .btn--line { border-color: rgba(251,246,233,.35); }
+.map { border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 3.2; background: var(--ink-2); }
+.map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(.35) contrast(1.05); }
+
+footer.site { background: var(--ink); color: var(--on-ink); border-top: 1px solid var(--line-ink); padding: 44px 0 40px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+.foot .logo__sub { color: var(--on-ink-muted); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 26px; }
+.foot nav a { text-decoration: none; font-size: 15px; color: var(--on-ink-muted); padding: 8px 0; }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line-ink); font-size: 13px; color: var(--on-ink-muted); }
+@media (hover: hover) and (pointer: fine) { .foot nav a:hover { color: var(--banana-2); } }
+
+/* scroll reveal */
+.rv { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); transition-delay: var(--d, 0ms); }
+.rv.seen { opacity: 1; transform: none; }
+
+/* mobile bar */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(251,246,233,.97); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .3s var(--ease-out); }
+.bar.show { transform: none; }
+.bar .btn { flex: 1; min-height: 50px; }
+
+@media (max-width: 1060px) {
+  .nav__links { display: none; }
+  .visita__grid { grid-template-columns: 1fr 380px; gap: 32px; }
+  .pr__grid, .raf__grid, .visit__grid { grid-template-columns: 1fr; }
+  .pr__pic { display: none; }
+}
+@media (max-width: 860px) {
+  .preview { font-size: 12.5px; }
+  .nav__bar { height: 66px; gap: 14px; }
+  html { scroll-padding-top: 72px; }
+  .nav .btn--sm { display: none; }
+  .logo__name { font-size: 22px; }
+  .logo__sub { letter-spacing: .14em; white-space: nowrap; font-size: 11px; }
+  .eyebrow { font-size: 11.5px; letter-spacing: .1em; margin-bottom: 22px; }
+  .ticket .btn { font-size: 14.5px; white-space: nowrap; padding: 0 20px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero__img { order: -1; height: 44svh; min-height: 300px; }
+  .hero__img::before { inset: auto 0 0 0; width: auto; height: 30%; background: linear-gradient(0deg, var(--banana), rgba(232,184,74,0)); }
+  .hero__body { padding: 8px var(--gut) 56px; }
+  [data-enter] .hero__img { animation-name: revealUp; }
+  @keyframes revealUp { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  .facts div { padding: 10px 14px; }
+  .facts dt { font-size: 20px; }
+
+  .visita { height: 360vh; }
+  .visita__pin { top: 66px; height: calc(100svh - 66px); align-items: flex-start; padding-top: 14px; }
+  .visita__grid { grid-template-columns: 1fr; gap: 12px; }
+  .visita__head { display: none; }
+  .photo { aspect-ratio: auto; height: clamp(130px, 24svh, 230px); }
+  .ticket { padding: 18px 18px 16px; }
+  .tier { font-size: 24px; }
+  .price { font-size: 40px; }
+  .banana-bar { margin: 8px 0 0; }
+  .size { margin: 8px 0 8px; }
+  .size button { min-height: 38px; font-size: 13px; }
+  .items li { padding: 4px 0; font-size: 13.5px; }
+  .items .ck { width: 19px; height: 19px; }
+  .tiers { margin-top: 10px; }
+  .ticket .btn { min-height: 48px; margin-top: 10px; }
+
+  .gal { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+  .g1, .g3 { grid-column: span 1; grid-row: span 2; } .g2, .g4 { grid-column: span 1; } .g5, .g6 { grid-column: span 2; }
+  .ptable thead th.col, .ptable td.col { width: 62px; padding-left: 8px; }
+  .ptable td.col { font-size: 21px; }
+  .ptable tbody th b { font-size: 19px; }
+  .gal__head { flex-direction: column; align-items: flex-start; }
+  .book__in { grid-template-columns: 1fr; min-height: 0; padding-bottom: 300px; }
+  .book__pic { top: auto; width: 100%; height: 340px; -webkit-mask-image: linear-gradient(0deg, #000 60%, transparent); mask-image: linear-gradient(0deg, #000 60%, transparent); }
+  .bar { display: flex; }
+  footer.site { padding-bottom: 110px; }
+}
+@media (max-height: 700px) and (max-width: 860px) {
+  .items .grp { display: none; }
+  .tier-sub { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+  [data-enter] .in, .rv { opacity: 1; transform: none; }
+  h1 .pop path { stroke-dashoffset: 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">Ir al contenido</a>
+<div class="preview"><span><i aria-hidden="true"></i><span data-en="Preview · everything can be changed to your liking">Vista previa · se personaliza a tu gusto</span></span></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__bar">
+    <a class="logo" href="#top" aria-label="Banana's Grooming, inicio">
+      <svg class="logo__mark" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#1e2416"/><path d="M9.5 22.5c3.2 8.6 18.4 10.4 23.6-2.6.5-1.3-.9-2.4-2-1.6-6.3 4.6-14 5.3-19.7 2.3-1.2-.6-2.4.6-1.9 1.9Z" fill="#f2c95f"/><path d="M31.6 18.4c.6-1.6 1.2-3.2 2.6-4.2" fill="none" stroke="#f2c95f" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="13.6" r="2" fill="#f2c95f"/><circle cx="22.4" cy="11.4" r="2" fill="#f2c95f"/></svg>
+      <span class="logo__txt"><span class="logo__name">Banana's</span><span class="logo__sub" data-en="Grooming · Carolina">Grooming · Carolina</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#visita" data-en="The visit">La visita</a>
+      <a href="#precios" data-en="Prices">Precios</a>
+      <a href="#rafael">Rafael</a>
+      <a href="#ubicacion" data-en="Find us">Visítanos</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn btn--main btn--sm" data-booksy href="https://bananagrooming.booksy.com" target="_blank" rel="noopener" data-en="Book">Reservar</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h" data-enter>
+    <div class="hero__body">
+      <h1 id="hero-h" class="in" style="--d:300ms" data-en="Leaves clean, trimmed and <span class=&quot;pop w&quot;>happy.<svg viewBox=&quot;0 0 200 20&quot; preserveAspectRatio=&quot;none&quot; aria-hidden=&quot;true&quot;><path d=&quot;M4 14C60 4 140 4 196 12&quot;/></svg></span>">Sale bañadito, recortado y <span class="pop w">feliz.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C60 4 140 4 196 12"/></svg></span></h1>
+      <p class="lead in" style="--d:420ms" data-en="Baths, minigrooms and full grooms on Felipe Sánchez Osorio Avenue, with more than 20 years of patience with every pup. Book your spot on Booksy in a minute.">Baños, minigroom y full groom en la Ave. Felipe Sánchez Osorio, con más de 20 años de paciencia con cada peludo. Separa tu turno en Booksy en un minuto.</p>
+      <div class="actions in" style="--d:520ms">
+        <a class="btn btn--main" data-booksy href="https://bananagrooming.booksy.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-en="Book on Booksy">Reservar en Booksy</span></a>
+        <a class="btn btn--line" data-wa href="https://wa.me/19395391600"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.2 5.2 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg><span data-en="WhatsApp us">Escríbenos</span></a>
+      </div>
+      <dl class="facts in" style="--d:620ms">
+        <div><dt>+20</dt><dd data-en="years grooming">años de experiencia</dd></div>
+        <div><dt>4.9<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.3L12 17.9l-6.5 3.9 1.7-7.3-5.7-5 7.5-.6z"/></svg></dt><dd data-en="on Booksy">en Booksy</dd></div>
+        <div><dt>$25</dt><dd data-en="small bath">baño pequeño</dd></div>
+      </dl>
+    </div>
+    <div class="hero__img"><img width="1400" height="2096" src="img/hero.jpg" srcset="img/hero-m.jpg 640w, img/hero.jpg 1400w" sizes="(max-width: 860px) 100vw, 46vw" alt="Perrito peludo color miel con pijama de guineos, sentado sobre un fondo amarillo" fetchpriority="high"></div>
+  </section>
+
+  <!-- la visita: scroll position picks the step; the price and tier update like a receipt -->
+  <section class="visita" id="visita" aria-labelledby="vi-h">
+    <div class="visita__pin">
+      <div class="wrap visita__grid">
+        <div>
+          <div class="visita__head">
+            <span class="kicker" data-en="The visit, step by step">La visita, paso a paso</span>
+            <h2 class="h2" id="vi-h" data-en="Scroll and <span class=&quot;hl&quot;>build their visit</span>">Baja y <span class="hl">arma su visita</span></h2>
+          </div>
+          <div class="photo" id="photo">
+            <img class="on" width="1400" height="934" src="img/bano-m.jpg" srcset="img/bano-m.jpg 640w, img/bano.jpg 1400w" sizes="(max-width: 860px) 92vw, 55vw" alt="Perrito mojado dentro de la bañera de grooming, esperando el secado" style="object-position:50% 60%">
+            <img width="1400" height="2100" src="img/unas-m.jpg" srcset="img/unas-m.jpg 640w, img/unas.jpg 1400w" sizes="(max-width: 860px) 92vw, 55vw" alt="Groomer con guantes cortándole las uñas a un perro negro" loading="lazy" style="object-position:50% 62%">
+            <img width="1400" height="934" src="img/cara-m.jpg" srcset="img/cara-m.jpg 640w, img/cara.jpg 1400w" sizes="(max-width: 860px) 92vw, 55vw" alt="Groomer recortando con tijera la carita de un poodle blanco" loading="lazy">
+            <img width="1400" height="2113" src="img/listo-m.jpg" srcset="img/listo-m.jpg 640w, img/listo.jpg 1400w" sizes="(max-width: 860px) 92vw, 55vw" alt="Poodle color crema con el corte terminado, redondito y peinado" loading="lazy" style="object-position:50% 38%">
+            <span class="photo__tag"><b id="photo-n">01</b><span id="photo-t"></span></span>
+          </div>
+        </div>
+
+        <div class="ticket" aria-live="polite">
+          <div class="ticket__top">
+            <div><div class="tier" id="tier"></div><div class="tier-sub" id="tier-sub"></div></div>
+            <div class="price" id="price"><small>$</small><span id="price-n">25</span><span class="plus" id="price-plus">+</span></div>
+          </div>
+          <svg class="banana-bar" viewBox="0 0 400 42" aria-hidden="true">
+            <path class="stem" d="M374 13.5 386 9.2c2-.7 3-2.3 3.4-4.4"/>
+            <path class="track" d="M14 12C100 40 290 40 376 12"/>
+            <path class="fill" id="bfill" d="M14 12C100 40 290 40 376 12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+            <circle class="tip" cx="10.5" cy="10.8" r="3.2"/>
+          </svg>
+          <div class="size" role="group" aria-label="Tamaño">
+            <button type="button" data-size="peq" aria-pressed="true"><span data-en="Small">Pequeño</span><small>0–15 lb</small></button>
+            <button type="button" data-size="med" aria-pressed="false"><span data-en="Medium">Mediano</span><small>16–20 lb</small></button>
+          </div>
+          <ul class="items" role="list" id="items">
+            <li data-t="0"><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></span><span data-en="Bath and blow-dry">Baño y secado</span><span class="grp" data-en="Bath">Baño</span></li>
+            <li data-t="0"><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></span><span data-en="Ear cleaning">Limpieza de oídos</span><span class="grp" data-en="Bath">Baño</span></li>
+            <li data-t="0"><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></span><span data-en="Nail trim">Corte de uñas</span><span class="grp" data-en="Bath">Baño</span></li>
+            <li data-t="0"><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></span><span data-en="Gland expression and cologne">Glándulas y colonia</span><span class="grp" data-en="Bath">Baño</span></li>
+            <li data-t="1"><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></span><span data-en="Basic face and paw trim">Corte básico de cara y patitas</span><span class="grp">Mini</span></li>
+            <li data-t="2"><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></span><span data-en="Sanitary trim">Afeitado sanitario</span><span class="grp">Full</span></li>
+            <li data-t="2"><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg></span><span data-en="The full cut you ask for">El corte completo que tú pidas</span><span class="grp">Full</span></li>
+          </ul>
+          <div class="tiers" role="group" aria-label="Servicio">
+            <button type="button" data-tier="0" data-en="Bath">Baño</button>
+            <button type="button" data-tier="1">Minigroom</button>
+            <button type="button" data-tier="2">Full groom</button>
+          </div>
+          <a class="btn btn--main" data-booksy href="https://bananagrooming.booksy.com" target="_blank" rel="noopener"><span id="book-txt"></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="precios" aria-labelledby="pr-h" style="padding-top:clamp(56px,7vw,100px)">
+    <div class="wrap pr__grid">
+      <div class="rv">
+        <span class="kicker" data-en="Prices">Precios</span>
+        <h2 class="h2" id="pr-h" data-en="Clear prices, <span class=&quot;hl&quot;>by size</span>">Precios claros, <span class="hl">por tamaño</span></h2>
+        <p class="intro" data-en="Every service includes bath, ears, nails, glands and cologne. A + means the price can go up a little with very long or matted coats.">Todos los servicios incluyen baño, oídos, uñas, glándulas y colonia. El + quiere decir que puede subir un poco si el pelo está muy largo o enredado.</p>
+        <div class="pr__pic"><img width="640" height="958" src="img/patas-m.jpg" srcset="img/patas-m.jpg 640w, img/patas.jpg 1400w" sizes="34vw" alt="Perrito peludo con pijama de guineos lamiéndose la nariz, sobre fondo amarillo" loading="lazy"></div>
+      </div>
+      <div class="rv" style="--d:120ms">
+        <table class="ptable" id="ptable">
+          <thead><tr><th><span class="vh" data-en="Service">Servicio</span></th><th class="col" data-c="peq" data-en="Small<br>0–15 lb">Pequeño<br>0–15 lb</th><th class="col" data-c="med" data-en="Medium<br>16–20 lb">Mediano<br>16–20 lb</th></tr></thead>
+          <tbody>
+            <tr><th><b data-en="Full groom">Full groom</b><span data-en="The cut you want, sanitary trim, nails, ears, glands, bath, blow-dry and cologne.">El corte que quieras, afeitado sanitario, uñas, oídos, glándulas, baño, secado y colonia.</span></th><td class="col" data-c="peq">$50<sup>+</sup></td><td class="col" data-c="med">$65</td></tr>
+            <tr><th><b>Minigroom</b><span data-en="Everything in the bath, plus a basic face and paw trim.">Todo lo del baño, más corte básico de cara y patitas.</span></th><td class="col" data-c="peq">$40<sup>+</sup></td><td class="col" data-c="med">$50</td></tr>
+            <tr><th><b data-en="Bath">Baño</b><span data-en="Bath and blow-dry, ears, nails, glands and cologne.">Baño y secado, oídos, uñas, glándulas y colonia.</span></th><td class="col" data-c="peq">$25<sup>+</sup></td><td class="col" data-c="med">$40</td></tr>
+            <tr class="extra"><th><b data-en="Nail trim only">Solo corte de uñas</b><span data-en="Small or large dog">Perro pequeño o grande</span></th><td class="col" data-c="peq">$10<sup>+</sup></td><td class="col" data-c="med">$20<sup>+</sup></td></tr>
+            <tr class="extra"><th><b data-en="Knots and mats">Nudos</b><span data-en="Depending on how many there are">Según cuántos tenga</span></th><td class="col" data-c="peq">$15</td><td class="col" data-c="med">$30</td></tr>
+          </tbody>
+        </table>
+        <p class="pnote" data-en="Is your dog over 20 lb? <a data-wa href=&quot;https://wa.me/19395391600&quot;>Send us a message</a> and we'll give you a price.">¿Tu perro pesa más de 20 lb? <a data-wa href="https://wa.me/19395391600">Escríbenos</a> y te damos el precio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec on-ink" id="rafael" aria-labelledby="raf-h">
+    <div class="wrap raf__grid">
+      <div class="raf__pic rv">
+        <img width="1400" height="932" src="img/groomer-m.jpg" srcset="img/groomer-m.jpg 640w, img/groomer.jpg 1400w" sizes="(max-width: 1060px) 92vw, 46vw" alt="Groomer recortando con tijera a un perro de pelo oscuro sobre la mesa" loading="lazy">
+        <div class="raf__years"><b>+20</b><span data-en="years grooming">años recortando</span></div>
+      </div>
+      <div class="rv" style="--d:120ms">
+        <span class="kicker" data-en="Who takes care of them">Quién lo cuida</span>
+        <h2 class="h2" id="raf-h" data-en="Rafael has been <span class=&quot;hl&quot;>making pups look good</span> for over 20 years">Rafael lleva más de 20 años <span class="hl">poniendo bellos</span> a los peludos</h2>
+        <p class="intro" data-en="Rafael Cotto is the one who bathes, trims and pampers every pet that comes through the door. Clean commercial cuts, a lot of patience and a lot of love for animals.">Rafael Cotto es quien baña, recorta y consiente a cada mascota que entra por la puerta. Cortes comerciales limpios, mucha paciencia y mucho cariño por los animales.</p>
+        <ul class="raf__list" role="list">
+          <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 16.6 12 21 12 21Z"/></svg></span><div><h3 data-en="Patient with nervous pups">Paciente con los nerviosos</h3><p data-en="First groom, seniors or the ones who are scared of the dryer: no rush.">Primer recorte, viejitos o los que le tienen miedo al secador: sin prisa.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 4a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm0 11a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm2-8.5L20 18M8 17.5 20 6"/></svg></span><div><h3 data-en="The cut you ask for">El corte que tú pidas</h3><p data-en="Tell him how you like it: short for the heat, by breed or just tidy.">Dile cómo te gusta: cortito para el calor, de raza o solo arreglado.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><h3 data-en="Your own time slot">Con su turno</h3><p data-en="You book on Booksy, you know when to drop them off and you get a reminder.">Reservas en Booksy, sabes cuándo traerlo y te llega el recordatorio.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="galeria" aria-labelledby="gal-h">
+    <div class="wrap">
+      <div class="gal__head rv">
+        <div>
+          <span class="kicker" data-en="Freshly groomed">Recién salidos</span>
+          <h2 class="h2" id="gal-h" data-en="The <span class=&quot;hl&quot;>Banana's</span> look">El look <span class="hl">Banana's</span></h2>
+        </div>
+        <a class="link" href="https://www.instagram.com/bananasgrooming/" target="_blank" rel="noopener" data-en="See more on Instagram →">Ver más en Instagram →</a>
+      </div>
+      <div class="gal">
+        <figure class="g1 rv"><img width="640" height="958" src="img/hero2-m.jpg" srcset="img/hero2-m.jpg 640w, img/hero2.jpg 1400w" sizes="(max-width: 860px) 46vw, 40vw" alt="Perrito peludo con pijama de guineos mirando hacia arriba" loading="lazy" style="object-position:50% 40%"><figcaption data-en="Minigroom">Minigroom</figcaption></figure>
+        <figure class="g2 rv" style="--d:80ms"><img width="640" height="941" src="img/toalla-m.jpg" srcset="img/toalla-m.jpg 640w, img/toalla.jpg 1400w" sizes="(max-width: 860px) 46vw, 32vw" alt="Perrito envuelto en una toalla blanca después del baño" loading="lazy" style="object-position:50% 48%"><figcaption data-en="Fresh out of the bath">Recién salido del baño</figcaption></figure>
+        <figure class="g3 rv" style="--d:160ms"><img width="640" height="958" src="img/lengua-m.jpg" srcset="img/lengua-m.jpg 640w, img/lengua.jpg 1400w" sizes="(max-width: 860px) 46vw, 24vw" alt="Bulldog francés sacando la lengua, con pijama de guineos" loading="lazy"><figcaption data-en="Bath and cologne">Baño y colonia</figcaption></figure>
+        <figure class="g4 rv" style="--d:80ms"><img width="640" height="427" src="img/orejas-m.jpg" srcset="img/orejas-m.jpg 640w, img/orejas.jpg 1400w" sizes="(max-width: 860px) 46vw, 32vw" alt="Bulldog francés acostado en el piso amarillo, con las orejas paradas" loading="lazy"><figcaption data-en="Clean ears">Oídos limpios</figcaption></figure>
+        <figure class="g5 rv"><img width="640" height="427" src="img/secado-m.jpg" srcset="img/secado-m.jpg 640w, img/secado.jpg 1400w" sizes="(max-width: 860px) 92vw, 56vw" alt="Groomer secando y cepillando a un perro de pelo largo" loading="lazy"><figcaption data-en="Blow-dry and brushing">Secado y cepillado</figcaption></figure>
+        <figure class="g6 rv" style="--d:80ms"><img width="640" height="640" src="img/patos-m.jpg" srcset="img/patos-m.jpg 640w, img/patos.jpg 1400w" sizes="(max-width: 860px) 46vw, 40vw" alt="Perrito de pelo largo junto a una bañerita de juguete y patitos de goma" loading="lazy" style="object-position:40% 60%"><figcaption data-en="Bath day">Día de baño</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec revs" id="resenas" aria-labelledby="rev-h">
+    <div class="wrap">
+      <div class="revs__top rv">
+        <div>
+          <span class="kicker" data-en="Reviews">Reseñas</span>
+          <h2 class="h2" id="rev-h" data-en="What <span class=&quot;hl&quot;>the humans</span> say">Lo que dicen <span class="hl">los humanos</span></h2>
+        </div>
+        <div class="score">
+          <div><b>4.9<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.3L12 17.9l-6.5 3.9 1.7-7.3-5.7-5 7.5-.6z"/></svg></b><span data-en="18 reviews on Booksy">18 reseñas en Booksy</span></div>
+          <div><b>5.0<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.3L12 17.9l-6.5 3.9 1.7-7.3-5.7-5 7.5-.6z"/></svg></b><span data-en="14 reviews on Google">14 reseñas en Google</span></div>
+        </div>
+      </div>
+      <div class="rev__grid">
+        <figure class="rev rv"><blockquote>Ellos son maravillosos, son pacientes con nuestros peludos. Dios los bendiga y que nunca les falte trabajo.</blockquote><footer><b>Nayda</b><span class="svc">Full groom</span></footer></figure>
+        <figure class="rev rv" style="--d:80ms"><blockquote>Dejando a mi hija para su primer grooming y salió hermosa.</blockquote><footer><b>Rosa</b><span class="svc">Minigroom</span></footer></figure>
+        <figure class="rev rv" style="--d:160ms"><blockquote>Excelente servicio, muy amable y servicial. Ya he visitado en varias ocasiones, por lo que no me arrepiento haber encontrado el lugar.</blockquote><footer><b>Bianca</b><span class="svc">Full groom</span></footer></figure>
+        <figure class="rev rv"><blockquote>Se los recomiendo. Muchas gracias por la belleza del trabajo.</blockquote><footer><b>Jose</b><span class="svc">Full groom</span></footer></figure>
+        <figure class="rev rv" style="--d:80ms"><blockquote>Always does a wonderful job.</blockquote><footer><b>Reese</b><span class="svc">Full groom</span></footer></figure>
+        <figure class="rev rv" style="--d:160ms"><blockquote>Friendly staff, very welcoming.</blockquote><footer><b>Alexa</b><span class="svc">Full groom</span></footer></figure>
+      </div>
+      <p style="margin:28px 0 0"><a class="link" data-booksy href="https://bananagrooming.booksy.com" target="_blank" rel="noopener" data-en="Read every review on Booksy →">Leer todas las reseñas en Booksy →</a></p>
+    </div>
+  </section>
+
+  <section class="book rv-zoom" aria-labelledby="book-h">
+    <div class="wrap book__in">
+      <div class="rv">
+        <h2 class="h2" id="book-h" data-en="Their turn is <span class=&quot;hl&quot;>one tap away</span>">Su turno está <span class="hl">a un toque</span></h2>
+        <p data-en="Pick the service and the time on Booksy and you'll get a reminder before the appointment. Questions first? Write us on WhatsApp.">Escoge el servicio y la hora en Booksy y te llega el recordatorio antes de la cita. ¿Tienes alguna pregunta antes? Escríbenos por WhatsApp.</p>
+        <div class="actions">
+          <a class="btn btn--main" data-booksy href="https://bananagrooming.booksy.com" target="_blank" rel="noopener"><span data-en="Book on Booksy">Reservar en Booksy</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn--line" data-wa href="https://wa.me/19395391600" data-en="WhatsApp">WhatsApp</a>
+        </div>
+      </div>
+      <div class="book__pic"><img width="1400" height="934" src="img/guineo.jpg" srcset="img/guineo-m.jpg 640w, img/guineo.jpg 1400w" sizes="(max-width: 860px) 100vw, 52vw" alt="Bulldog francés con pijama de guineos oliendo un guineo pelado" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="sec on-ink visit" id="ubicacion" aria-labelledby="visit-h">
+    <div class="wrap">
+      <h2 class="street rv" id="visit-h">Ave. Felipe <em>Sánchez Osorio</em></h2>
+      <p class="landmark rv" style="--d:80ms" data-en="In <b>Carolina</b>. Come at your appointment time and pick them up ready and smelling great.">En <b>Carolina</b>. Llega a la hora de tu turno y lo recoges listo y oliendo rico.</p>
+      <div class="visit__grid">
+        <div class="rv">
+          <span class="open" id="open"><i></i><span></span></span>
+          <table class="hours" aria-label="Horario" data-assumed>
+            <tbody>
+              <tr data-day="2"><th data-en="Tuesday">Martes</th><td>9 a.m. – 5 p.m.</td></tr>
+              <tr data-day="3"><th data-en="Wednesday">Miércoles</th><td>9 a.m. – 5 p.m.</td></tr>
+              <tr data-day="4"><th data-en="Thursday">Jueves</th><td>9 a.m. – 5 p.m.</td></tr>
+              <tr data-day="5"><th data-en="Friday">Viernes</th><td>9 a.m. – 5 p.m.</td></tr>
+              <tr data-day="6"><th data-en="Saturday">Sábado</th><td>9 a.m. – 3 p.m.</td></tr>
+              <tr data-day="0 1"><th data-en="Sunday and Monday">Domingo y lunes</th><td data-en="Closed">Cerrado</td></tr>
+            </tbody>
+          </table>
+          <div class="actions">
+            <a class="btn btn--banana" data-booksy href="https://bananagrooming.booksy.com" target="_blank" rel="noopener" data-en="Book on Booksy">Reservar en Booksy</a>
+            <a class="btn btn--line" href="tel:+19395391600" data-en="Call (939) 539-1600">Llamar (939) 539-1600</a>
+          </div>
+          <p style="margin:26px 0 0"><a class="link" href="https://www.google.com/maps/dir/?api=1&destination=18.3989264,-65.9780891" target="_blank" rel="noopener" data-en="Get directions in Google Maps →">Cómo llegar en Google Maps →</a></p>
+        </div>
+        <div class="map rv" style="--d:120ms"><iframe title="Mapa de Banana's Grooming en la Ave. Felipe Sánchez Osorio, Carolina" src="https://maps.google.com/maps?q=18.3989264,-65.9780891&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#top" aria-label="Banana's Grooming, volver arriba">
+        <svg class="logo__mark" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#f2c95f"/><path d="M9.5 22.5c3.2 8.6 18.4 10.4 23.6-2.6.5-1.3-.9-2.4-2-1.6-6.3 4.6-14 5.3-19.7 2.3-1.2-.6-2.4.6-1.9 1.9Z" fill="#1e2416"/><path d="M31.6 18.4c.6-1.6 1.2-3.2 2.6-4.2" fill="none" stroke="#1e2416" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="13.6" r="2" fill="#1e2416"/><circle cx="22.4" cy="11.4" r="2" fill="#1e2416"/></svg>
+        <span class="logo__txt"><span class="logo__name">Banana's</span><span class="logo__sub" data-en="Grooming · Carolina">Grooming · Carolina</span></span>
+      </a>
+      <nav aria-label="Pie de página">
+        <a href="#visita" data-en="The visit">La visita</a>
+        <a href="#precios" data-en="Prices">Precios</a>
+        <a href="https://www.instagram.com/bananasgrooming/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/p/Bananas-grooming-100083033603527/" target="_blank" rel="noopener">Facebook</a>
+        <a data-booksy href="https://bananagrooming.booksy.com" target="_blank" rel="noopener">Booksy</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>© 2026 Banana's Grooming · Ave. Felipe Sánchez Osorio, Carolina, Puerto Rico</span>
+      <span data-en="Photos: Unsplash">Fotos: Unsplash</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Acciones rápidas">
+  <a class="btn btn--line" data-wa href="https://wa.me/19395391600">WhatsApp</a>
+  <a class="btn btn--main" data-booksy href="https://bananagrooming.booksy.com" target="_blank" rel="noopener" data-en="Book">Reservar</a>
+</nav>
+
+<script>
+(function () {
+  var PHONE = '19395391600';
+  var MSG = { es: 'Hola, quiero información para el grooming de mi mascota en Banana\'s Grooming.', en: 'Hi, I would like information about grooming my pet at Banana\'s Grooming.' };
+  // real Booksy prices; true = "starting at"
+  var PRICES = { peq: [[25, true], [40, true], [50, true]], med: [[40, false], [50, false], [65, false]] };
+  var TIERS = {
+    es: [['Baño', 'Baño, oídos, uñas y colonia'], ['Minigroom', 'Todo lo del baño + cara y patitas'], ['Full groom', 'El servicio completo']],
+    en: [['Bath', 'Bath, ears, nails and cologne'], ['Minigroom', 'The bath + face and paws'], ['Full groom', 'The complete service']]
+  };
+  var STEPS = {
+    es: ['El baño', 'Uñas y oídos', 'Cara y patitas', 'El corte completo'],
+    en: ['The bath', 'Nails and ears', 'Face and paws', 'The full cut']
+  };
+  var OPEN = { 2: [540, 1020], 3: [540, 1020], 4: [540, 1020], 5: [540, 1020], 6: [540, 900] };
+  var lang = 'es', size = 'peq', tier = 0, shownPrice = null;
+  var nodes = [].slice.call(document.querySelectorAll('[data-en]'));
+  nodes.forEach(function (n) { n.setAttribute('data-es', n.innerHTML); });
+  function wa(text) { return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text); }
+
+  // la visita
+  var visita = document.getElementById('visita');
+  var photos = [].slice.call(document.querySelectorAll('#photo img'));
+  var items = [].slice.call(document.querySelectorAll('#items li'));
+  var bfill = document.getElementById('bfill');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // progress 0..1 -> items checked (7), photo (4), tier (3)
+  var cut = [0, 4 / 7, 5 / 7]; // tier starts at these fractions of checked items
+  var progress = 0;
+  function paintVisita() {
+    var r = visita.getBoundingClientRect(), run = r.height - window.innerHeight;
+    progress = Math.min(1, Math.max(0, -r.top / (run > 0 ? run : 1)));
+    var done = Math.min(items.length, Math.floor(progress * (items.length + .6)) + 1);
+    items.forEach(function (li, i) { li.classList.toggle('on', i < done); });
+    var t = Number(items[done - 1].dataset.t);
+    var ph = [0, 0, 1, 1, 2, 3, 3][done - 1]; // bath, nails/ears, face, full cut
+    photos.forEach(function (p, i) { p.classList.toggle('on', i === ph); });
+    document.getElementById('photo-n').textContent = '0' + (ph + 1);
+    document.getElementById('photo-t').textContent = STEPS[lang][ph];
+    bfill.style.strokeDashoffset = (1 - done / items.length).toFixed(3);
+    if (t !== tier || shownPrice === null) { tier = t; paintTier(); }
+  }
+  function paintTier() {
+    var tt = TIERS[lang][tier], p = PRICES[size][tier];
+    document.getElementById('tier').textContent = tt[0];
+    document.getElementById('tier-sub').textContent = tt[1];
+    document.getElementById('price-plus').textContent = p[1] ? '+' : '';
+    var el = document.getElementById('price');
+    if (shownPrice !== null && shownPrice !== p[0] && !reduce) {
+      countTo(shownPrice, p[0]);
+      el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+    } else document.getElementById('price-n').textContent = p[0];
+    shownPrice = p[0];
+    document.querySelectorAll('.tiers button').forEach(function (b) { b.setAttribute('aria-current', String(Number(b.dataset.tier) === tier)); });
+    document.getElementById('book-txt').textContent = (lang === 'en' ? 'Book a ' : 'Reservar ') + tt[0].toLowerCase() + (lang === 'en' ? ' on Booksy' : ' en Booksy');
+  }
+  var raf = 0;
+  function countTo(a, b) {
+    cancelAnimationFrame(raf);
+    var t0 = performance.now(), n = document.getElementById('price-n');
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / 420), e = 1 - Math.pow(1 - k, 3);
+      n.textContent = Math.round(a + (b - a) * e);
+      if (k < 1) raf = requestAnimationFrame(step);
+    })(t0);
+  }
+  // tier buttons scroll to the point where that tier begins
+  document.querySelectorAll('.tiers button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var run = visita.offsetHeight - window.innerHeight;
+      var last = [3, 4, items.length - 1][Number(b.dataset.tier)]; // index of the service's last item
+      var frac = last === items.length - 1 ? 1 : (last + .5) / (items.length + .6);
+      window.scrollTo({ top: visita.offsetTop + run * frac, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+  function setSize(s) {
+    size = s;
+    document.querySelectorAll('.size button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.size === s)); });
+    document.querySelectorAll('#ptable .col').forEach(function (c) { c.classList.toggle('dim', c.dataset.c !== s); });
+    paintTier();
+  }
+  document.querySelectorAll('.size button').forEach(function (b) { b.addEventListener('click', function () { setSize(b.dataset.size); }); });
+
+  function prNow() {
+    var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Puerto_Rico', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+    var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+    var days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    return { day: days[o.weekday], mins: (+o.hour % 24) * 60 + (+o.minute) };
+  }
+  function paintHours() {
+    var n = prNow(), h = OPEN[n.day], open = !!h && n.mins >= h[0] && n.mins < h[1], en = lang === 'en';
+    document.querySelectorAll('.hours tr').forEach(function (tr) {
+      var today = tr.getAttribute('data-day').split(' ').indexOf(String(n.day)) > -1;
+      tr.classList.toggle('today', today);
+      if (today) tr.querySelector('th').setAttribute('data-today', en ? 'Today' : 'Hoy');
+    });
+    var el = document.getElementById('open');
+    el.classList.toggle('is-open', open);
+    el.querySelector('span').textContent = open ? (en ? 'Open now' : 'Abierto ahora') : (en ? 'Closed now · Tuesday to Saturday' : 'Cerrado ahora · martes a sábado');
+  }
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    nodes.forEach(function (n) { n.innerHTML = n.getAttribute(l === 'en' ? 'data-en' : 'data-es'); });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
+    document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = wa(MSG[l]); });
+    shownPrice = null; paintVisita(); paintTier(); paintHours();
+    try { localStorage.setItem('ban-lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
+  var saved = 'es'; try { saved = localStorage.getItem('ban-lang') || 'es'; } catch (e) {}
+  setSize('peq');
+  setLang(saved);
+  setInterval(paintHours, 60000);
+
+  // preload the visit photos before the section arrives
+  if ('IntersectionObserver' in window) {
+    var warm = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { photos.forEach(function (i) { i.loading = 'eager'; }); warm.disconnect(); } }, { rootMargin: '800px' });
+    warm.observe(visita);
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv, .rv-zoom').forEach(function (el) { io.observe(el); });
+  } else document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('seen'); });
+
+  var nav = document.getElementById('nav'), bar = document.querySelector('.bar'), hero = document.querySelector('.hero');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      nav.classList.toggle('scrolled', window.scrollY > 8);
+      var vr = visita.getBoundingClientRect();
+      bar.classList.toggle('show', hero.getBoundingClientRect().bottom < 0 && (vr.bottom < window.innerHeight * .9 || vr.top > 0));
+      paintVisita();
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
